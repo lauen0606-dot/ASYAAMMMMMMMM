@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Senin İçin </title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4ecd,#7b2ff7);
+font-family:Arial;
+overflow:hidden;
+color:white;
+}
+
+.app{
+width:320px;
+height:520px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(18px);
+border-radius:25px;
+box-shadow:0 0 40px rgba(0,0,0,0.3);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+button{
+padding:12px 22px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.evet{background:#ff6ec7;}
+.hayir{background:#9333ea;}
+
+.buyuk{
+font-size:35px;
+padding:25px 40px;
+}
+
+.konfeti{
+position:absolute;
+width:12px;
+height:12px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(120vh) rotate(720deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<h2 id="soru">Hazır mısın ömrümmm</h2>
+
+<div id="butonlar">
+<button class="evet" onclick="next()">Başla  </button>
+</div>
+</div>
+
+<script>
+
+let sorular=[
+"Her zaman benimle olur musun Asya Hanım ",
+"Birbirimizi hep çok sevelim tamam mı ceylanımm",
+"Bir daha sevgilim dediğimde HHÖÖÖĞĞĞĞ yazma bebeğim tamam mı DE TAMAM"
+];
+
+let index=-1;
+let evetScale=1;
+let hayirScale=1;
+
+function next(){
+
+index++;
+
+if(index<sorular.length){
+
+evetScale=1;
+hayirScale=1;
+
+document.getElementById("soru").innerText=sorular[index];
+
+document.getElementById("butonlar").innerHTML=`
+<button id="evet" class="evet" onclick="next()">Evet </button>
+<button id="hayir" class="hayir" onclick="hayirBas()">Hayır </button>
+`;
+}
+}
+
+/* TÜM İLK 3 SORU SİSTEMİ */
+function hayirBas(){
+
+let evet=document.getElementById("evet");
+let hayir=document.getElementById("hayir");
+
+evetScale+=0.25;
+hayirScale-=0.2;
+
+evet.style.transform=`scale(${evetScale})`;
+hayir.style.transform=`scale(${hayirScale})`;
+
+if(hayirScale<=0.2){
+
+hayir.remove();
+
+/* SON SORUDAN SONRA */
+if(index==2){
+
+evet.innerText="SEVGİLİMMMMMMMMM KAÇIŞIN YOKKK";
+evet.classList.add("buyuk");
+evet.onclick=finalSoru;
+
+}
+}
+}
+
+/* FINAL TEKLİF */
+function finalSoru(){
+
+document.getElementById("soru").innerHTML=
+"SEVGİLİM OLURMUSUN AL 💍 TAK ŞU YÜZÜĞÜ ÇOK UĞRAŞTIM KARIM YA ";
+
+document.getElementById("butonlar").innerHTML=`
+<button class="evet" onclick="finale()">EVET </button>
+<button id="hayir" class="hayir" style="position:absolute;">Hayır </button>
+`;
+
+kacan();
+}
+
+/* KAÇAN HAYIR */
+function kacan(){
+
+let btn=document.getElementById("hayir");
+
+btn.addEventListener("mouseover",()=>{
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+});
+}
+
+/* DEV KONFETİ */
+function finale(){
+
+document.querySelector(".app").innerHTML=
+"<h2>HAYATTIMIN ANLAMIIIII ÇOK SEVİYORUM SENİ </h2>";
+
+for(let i=0;i<500;i++){
+
+let k=document.createElement("div");
+k.className="konfeti";
+
+k.style.left=Math.random()*100+"vw";
+k.style.top=Math.random()*100+"vh";
+k.style.background=`hsl(${Math.random()*360},100%,70%)`;
+
+document.body.appendChild(k);
+
+setTimeout(()=>k.remove(),4000);
+}
+
+setTimeout(()=>{
+window.location.href="https://www.youtube.com/watch?v=QrgKLYTJ2lg";
+},2500);
+}
+
+</script>
+
+</body>
+</html>
